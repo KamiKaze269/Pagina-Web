@@ -1,0 +1,184 @@
+/* 1. Configuración de Colores y Fuentes */
+:root {
+    --primary: #4f46e5;       /* Azul índigo moderno */
+    --primary-hover: #4338ca;
+    --bg-body: #f1f5f9;      /* Gris azulado muy claro */
+    --bg-card: #ffffff;
+    --text-title: #1e293b;    /* Slate oscuro */
+    --text-p: #64748b;        /* Slate suave */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-title);
+    line-height: 1.6;
+}
+
+/* 2. Header Estilizado */
+header {
+    background-color: #ffffff;
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-title);
+}
+
+.logo span {
+    color: var(--primary);
+    background: #e0e7ff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 4px;
+}
+
+/* 3. Layout de Contenido */
+main {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 40px;
+    height: 4px;
+    background-color: var(--primary);
+    border-radius: 2px;
+}
+
+/* 4. Grid de Ejercicios */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+/* 5. Tarjetas (Cards) de Ejercicios */
+article {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+article:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--primary);
+}
+
+article img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e2e8f0; /* Color de carga si no hay imagen */
+    transition: var(--transition);
+}
+
+article:hover img {
+    filter: brightness(1.1);
+}
+
+article h3 {
+    padding: 1.5rem 1.5rem 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text-title);
+}
+
+article p {
+    padding: 0 1.5rem 1.5rem;
+    color: var(--text-p);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+/* 6. Sección de Contacto Visual */
+#contacto {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: white;
+    padding: 3rem;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+}
+
+#contacto h2 {
+    color: white;
+}
+
+#contacto h2::after {
+    background-color: white;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#contacto p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+/* Contenedor de la imagen para dar consistencia */
+article img {
+    width: 100%;
+    height: 220px; /* Altura fija para que todas las tarjetas midan lo mismo */
+    
+    /* CAMBIO CLAVE: 'contain' muestra la imagen completa sin cortes */
+    object-fit: contain; 
+    
+    /* Un fondo gris claro o blanquecino ayuda si la imagen es pequeña */
+    background-color: #f8fafc; 
+    
+    padding: 10px; /* Espacio interno para que la imagen no toque los bordes de la tarjeta */
+    display: block;
+    transition: var(--transition);
+}
+
+/* Efecto opcional: un ligero zoom al pasar el mouse */
+article:hover img {
+    transform: scale(1.05);
+}
+
+/* Aseguramos que el grid no apriete demasiado las tarjetas */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
